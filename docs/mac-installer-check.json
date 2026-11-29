@@ -14,5 +14,5 @@
   "destination_collision_preserved": true,
   "replacement_fault": "injected into isolated move-helper copy",
   "installer_sha256": "d02f91fee26939c9c233c8dc4dad6e790d1e70781d7866ea57204d1ed0ca650f",
-  "package_sha256": "731ef5b6af0b2c949faa6c77216dd17ca551a2c65ae598138a681dca26ed1e0e"
+  "package_sha256": "099fd9ebe0cb85b06ff8c334708cce275d38947f5dc8795cb23cfe3e2764e0c1"
 }

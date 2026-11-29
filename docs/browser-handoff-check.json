@@ -5,19 +5,110 @@
   "workspace_loaded_twice": true,
   "session_cookie": "present",
   "unauthorized_workspace_responses": [],
+  "loaded_application_build_label": "Homebrain Lab \u00b7 app 857d396 \u00b7 UI ed160098fc",
   "tokens_in_url": false,
   "viewer_gamepad_audio": "pending_attended_mac",
   "physical_actions": 0,
   "browser_version": "145.0.7632.0",
-  "source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b",
-  "lifecycle": {
-    "reused_ticket_rejected": true,
-    "expired_ticket_rejected": true,
-    "expired_cookie_reopening": "passed with cookie removal in an isolated browser context",
-    "natural_eight_hour_cookie_expiry": "not waited",
-    "scope": "Linux Chromium; no Mac user cookies changed"
-  },
+  "source_commit": "857d39669e1259a19f2e92a4851f2c8593d6943f",
   "navigation": {
+    "scope": "actual deployed /lab in Linux Chromium; isolated cookies/storage; no motion or recording",
+    "robots": [
+      {
+        "robot": "so101",
+        "control_workspace": "opened",
+        "start_control_clicked": false,
+        "record_workspace": "opened",
+        "session_id": "c0e81f506108414bb5510c95f35238cd",
+        "state": "prepared",
+        "preparation": {
+          "contract_version": "homebrain.lab.v1",
+          "status": "pending",
+          "operation_id": "c6db183c09164e59837b4fd3c142354b",
+          "revision": 0,
+          "reason_code": "PENDING",
+          "message": "Reconcile the authoritative snapshot before retrying.",
+          "native_acknowledgement": {},
+          "receipts": []
+        },
+        "visible_messages": [],
+        "blockers": [],
+        "recording": {},
+        "native_ids": {
+          "dataset_id": "ds_21e27774c25f4ff5"
+        }
+      },
+      {
+        "robot": "rosmaster",
+        "control_workspace": "opened",
+        "start_control_clicked": false,
+        "record_workspace": "opened",
+        "session_id": "10d8649efce4438d804e23f91722e325",
+        "state": "prepared",
+        "preparation": {
+          "contract_version": "homebrain.lab.v1",
+          "status": "pending",
+          "operation_id": "ca2609229f7d48929dcba38b0ece89c9",
+          "revision": 0,
+          "reason_code": "PENDING",
+          "message": "Reconcile the authoritative snapshot before retrying.",
+          "native_acknowledgement": {},
+          "receipts": []
+        },
+        "visible_messages": [],
+        "blockers": [],
+        "recording": {},
+        "native_ids": {
+          "collection_id": "rosmaster_dock-s01"
+        }
+      },
+      {
+        "robot": "tank",
+        "control_workspace": "opened",
+        "start_control_clicked": false,
+        "record_workspace": "opened",
+        "session_id": "b3b17a569a8241f099edba2d7df3e0d2",
+        "state": "prepared",
+        "preparation": {
+          "contract_version": "homebrain.lab.v1",
+          "status": "pending",
+          "operation_id": "9feaa3842f9a4572be6e34ebbd548e0b",
+          "revision": 0,
+          "reason_code": "PENDING",
+          "message": "Reconcile the authoritative snapshot before retrying.",
+          "native_acknowledgement": {},
+          "receipts": []
+        },
+        "visible_messages": [],
+        "blockers": [],
+        "recording": {},
+        "native_ids": {
+          "collection_id": "tank_dock-s02"
+        }
+      }
+    ],
+    "smart_swarm": {
+      "project": "Smart Swarm",
+      "first_presented_task": "Verify the SO101 station",
+      "session_id": "station-setup",
+      "instruction": "CURRENT INSTRUCTION\nCheck camera framing, follow the native leader and use STOP hands. Confirm only after readback.\n\nSO101 \u00b7 existing Studio controls \u00b7 Control link disconnected",
+      "task_opened": true,
+      "project_actions_clicked": false
+    },
+    "physical_actions": 0,
+    "mac_visual_acceptance": "pending"
+  },
+  "previous_deployment_lifecycle": {
+    "source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b",
+    "result": {
+      "reused_ticket_rejected": true,
+      "expired_ticket_rejected": true,
+      "expired_cookie_reopening": "passed with cookie removal in an isolated browser context",
+      "natural_eight_hour_cookie_expiry": "not waited",
+      "scope": "Linux Chromium; no Mac user cookies changed"
+    }
+  },
+  "previous_deployment_navigation": {
     "scope": "actual deployed /lab in Linux Chromium; isolated cookies/storage; no motion or recording",
     "robots": [
       {
@@ -103,6 +194,5 @@
     },
     "physical_actions": 0,
     "mac_visual_acceptance": "pending"
-  },
-  "loaded_application_build_label": "Homebrain Lab \u00b7 app a128ff7 \u00b7 UI 00f7400ea4"
+  }
 }

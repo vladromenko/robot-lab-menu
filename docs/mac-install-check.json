@@ -176,5 +176,120 @@
       "scope": "actual Mac expected landing screen; media/control capabilities not implied"
     },
     "reopening_first_attempt": "Blocked before a new handoff by 74 MB WASM checksum download exceeding the eight-second limit; corrected with same-build cache and bounded 20-second cold transfer. Earlier browser screen remained available."
-  }
+  },
+  "current_release": "v0.2.0-mac.2",
+  "final_packaged_update": {
+    "installation": "Installed Homebrain in /Users/vladromenko/Applications/Homebrain Launcher\nPrevious installation preserved in /Users/vladromenko/Applications/Homebrain Launcher.previous-mtkzE5",
+    "package": {
+      "launcher_version": "0.2.0",
+      "build_label": "mac.2",
+      "source_commit": "9c2fc554494cf698668c9d835b2beda165dd67b9",
+      "source_dirty": false,
+      "bytes": 92051,
+      "sha256": "099fd9ebe0cb85b06ff8c334708cce275d38947f5dc8795cb23cfe3e2764e0c1",
+      "worker_sha256": "3b337a9b95ad6ae398fa78a925785aa0a0930324045a3b43e398cf5daf688928"
+    },
+    "first_open": {
+      "browser_request": {
+        "workspace_url": "http://127.0.0.1:18490/lab",
+        "browser_bundle_id": "com.apple.Safari",
+        "method": "macOS Launch Services",
+        "requested_at": "2026-11-29T11:56:42.016Z",
+        "capability_validation": "Viewer, gamepad and audio require separate browser acceptance."
+      },
+      "workspace": {
+        "state": "Opened",
+        "detail": "Homebrain was sent to the selected browser; authentication and the loaded build need acknowledgement.",
+        "updated_at": "2026-11-29T11:57:12.162Z",
+        "requested_source_commit": "857d39669e1259a19f2e92a4851f2c8593d6943f"
+      },
+      "build": {
+        "app_id": "homebrain-lab-operator",
+        "source_commit": "857d39669e1259a19f2e92a4851f2c8593d6943f",
+        "frontend_hash": "ed160098fcc8d8d90ef54fd86a3953b3628b20a604be2e9b8ac4ef6ed0bbc977",
+        "assets": {
+          "assets/index-DXZUFlpZ.js": "0c74404ff500e7506f510018b283cc8499a6f473c1f82539182d66220ca6fb31",
+          "assets/index-SnFHMj6b.css": "3427fb949edab120234af037c2369b69263f419bd2027b5898500d4c3f8ad518",
+          "assets/re_viewer-yDxt8oaf.js": "98507c56e3453e5af6195edaf4e898be325427c82bb63ecbf3a49edc71922718",
+          "assets/re_viewer_bg-BQpuC0mq.wasm": "5f1f6f3fd49b638c2beb8ad27533c9208cf6babc497e5d7b85425ed9ca00a701",
+          "assets/web-viewer-react-BgS23pPw.js": "d7b863555148f19b99fd5344096b17d0d9583107647af91135ddb3940f4cac39",
+          "index.html": "0eba31b18e4ba122ff52983047e25e61e04d67ca7e096e04b513171a06b4a6a6"
+        },
+        "full_asset_verification": true,
+        "cached_assets": [],
+        "fully_verified_at": "2026-11-29T11:56:41.589Z",
+        "verified_at": "2026-11-29T11:56:41.589Z"
+      }
+    },
+    "terminal_reopen": {
+      "browser_request": {
+        "workspace_url": "http://127.0.0.1:18490/lab",
+        "browser_bundle_id": "com.apple.Safari",
+        "method": "macOS Launch Services",
+        "requested_at": "2026-11-29T11:57:18.576Z",
+        "capability_validation": "Viewer, gamepad and audio require separate browser acceptance."
+      },
+      "workspace": {
+        "state": "Opened",
+        "detail": "Homebrain was sent to the selected browser; authentication and the loaded build need acknowledgement.",
+        "updated_at": "2026-11-29T11:57:48.763Z",
+        "requested_source_commit": "857d39669e1259a19f2e92a4851f2c8593d6943f"
+      },
+      "build": {
+        "app_id": "homebrain-lab-operator",
+        "source_commit": "857d39669e1259a19f2e92a4851f2c8593d6943f",
+        "frontend_hash": "ed160098fcc8d8d90ef54fd86a3953b3628b20a604be2e9b8ac4ef6ed0bbc977",
+        "assets": {
+          "assets/index-DXZUFlpZ.js": "0c74404ff500e7506f510018b283cc8499a6f473c1f82539182d66220ca6fb31",
+          "assets/index-SnFHMj6b.css": "3427fb949edab120234af037c2369b69263f419bd2027b5898500d4c3f8ad518",
+          "assets/re_viewer-yDxt8oaf.js": "98507c56e3453e5af6195edaf4e898be325427c82bb63ecbf3a49edc71922718",
+          "assets/re_viewer_bg-BQpuC0mq.wasm": "5f1f6f3fd49b638c2beb8ad27533c9208cf6babc497e5d7b85425ed9ca00a701",
+          "assets/web-viewer-react-BgS23pPw.js": "d7b863555148f19b99fd5344096b17d0d9583107647af91135ddb3940f4cac39",
+          "index.html": "0eba31b18e4ba122ff52983047e25e61e04d67ca7e096e04b513171a06b4a6a6"
+        },
+        "full_asset_verification": true,
+        "cached_assets": [
+          "assets/re_viewer_bg-BQpuC0mq.wasm"
+        ],
+        "fully_verified_at": "2026-11-29T11:56:41.589Z",
+        "verified_at": "2026-11-29T11:57:18.187Z"
+      }
+    },
+    "reopen_including_private_form_cleanup_s": 35.21,
+    "installed_worker_matches_exact_package": true,
+    "signature_verification": "passed",
+    "connection": {
+      "state": "Connected",
+      "detail": "The viewing tunnel reached the current published service. Workspace confirmation is recorded separately.",
+      "updated_at": "2026-11-29T11:57:51.772Z",
+      "published_source_commit": "857d39669e1259a19f2e92a4851f2c8593d6943f"
+    },
+    "temporary_form_removed": true,
+    "browser_acknowledgement": "Not declared; Opened is a request, operator confirmed the expected landing screen separately.",
+    "dock_entries": 1,
+    "dock_app_url": "file:///Users/vladromenko/Applications/Homebrain%20Launcher/Homebrain.app/",
+    "running_launcher_processes": 1,
+    "tunnel_listener": [
+      "COMMAND   PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+      "ssh     66093 vladromenko    6u  IPv4 0x36969ad8309bda4c      0t0  TCP 127.0.0.1:18490 (LISTEN)"
+    ],
+    "checked_at": "2026-11-29T14:58:51.639519+03:00",
+    "operator_landing_screen_confirmation": {
+      "result": "passed",
+      "answer": "Choose your robot with the three robots",
+      "source": "operator reply in this chat on 29 November 2026",
+      "scope": "actual Mac expected landing screen; media/control capabilities not implied"
+    }
+  },
+  "remaining_attended_checks": [
+    "literal Finder double-click",
+    "Mac Control/Record/Smart Swarm navigation beyond confirmed landing",
+    "Mac camera display and websocket transport",
+    "embedded viewer",
+    "gamepad",
+    "microphone/audio",
+    "actual Wi-Fi interruption",
+    "actual sleep/wake",
+    "physical native STOP/control/recording owned by integration"
+  ]
 }
