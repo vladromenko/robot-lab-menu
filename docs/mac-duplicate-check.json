@@ -1,0 +1,8 @@
+{
+  "platform": "macOS",
+  "native_applet_event_test": true,
+  "rapid_duplicate_opens_coalesced": true,
+  "later_reopen_accepted": true,
+  "worker": "isolated two-second fixture; no SSH, browser or robot operations",
+  "real_production_browser_test": false
+}

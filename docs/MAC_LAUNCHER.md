@@ -1,27 +1,41 @@
 # Homebrain Mac launcher
 
-Homebrain.app opens the common Homebrain Lab workspace through one loopback SSH tunnel. The server owns the workspace, session restoration and native robot behavior. The Mac entry point is a small stay-open AppleScript applet using the existing validated JavaScript and OpenSSH helpers. It does not create a separate laboratory window.
+Homebrain.app opens the existing Homebrain Lab application through one SSH tunnel bound to Mac loopback. The integration project owns the interface, sessions, native controllers and recordings. This repository supplies the Mac app, connection setup and independent Robot Lab recovery menu.
 
-Install Homebrain.command compiles the app with built-in macOS tools into ~/Applications/Homebrain Launcher. Homebrain.command opens it from Terminal. Homebrain Settings.command opens the saved connection dialogs. Robot_Lab.command remains the independent recovery menu.
+Quit the Homebrain applet before upgrading so the next open loads the replacement applet. Install Homebrain.command stages the complete package, checks its SHA256SUMS, compiles and signs the app with built-in macOS tools, and only then replaces ~/Applications/Homebrain Launcher. Failed compilation, signing or copying leaves the previous installation intact. Replacement failure restores it. Successful upgrades retain a sibling Homebrain Launcher.previous-* backup, local recovery configuration and unrelated companion files. The installer does not change Dock preferences; the existing Homebrain Dock item keeps the same application path and bundle ID.
 
-The bootstrap locator is saved at ~/Library/Application Support/Homebrain/locator.json. It contains the existing SSH alias or destination, remote handover directory, explicit local port, installed browser and browser opening mode. Existing OpenSSH keys, passphrases and known-host rules are reused. HOMEBRAIN_LAB_HANDOVER_DIR overrides the remote directory for a launch.
+Homebrain.command opens the installed app from Terminal. Homebrain Settings.command opens connection dialogs. Robot_Lab.command remains the five-program recovery menu. Keep the extracted package together. The main app requires no Mac Python or robotics environment.
 
-The integration project publishes homebrain-lab.json in ~/.local/share/homebrain-lab/handover on Homebrain. The launcher consumes homebrain.lab.v1 separately from the preserved robot-platform fixture. Its fixed SSH helper validates allowlisted pinned scripts and arguments. The tunneled health response must identify the actual declared service and source commit.
+## Opening and identity
 
-Standard opening uses macOS Launch Services and does not require browser Automation permission. Each explicit opening may create a browser tab for the same common workspace. Optional automation mode reuses a matching workspace tab when the browser responds to Apple events. On the attended Mac, Chrome Apple events timed out, so the installed locator selects Safari with standard opening. Safari viewer, gamepad and audio capabilities have not been accepted; the deployment currently declares Chrome. This fallback validates entry to the common page only.
+The saved locator is ~/Library/Application Support/Homebrain/locator.json. It uses the existing SSH alias, trusted host key and credentials, the remote handover directory, local port and browser. HOMEBRAIN_LAB_HANDOVER_DIR can override the remote directory. Routine opening uses these saved settings.
 
-The SSH handoff ticket stays in a private form POST. It is never put in a URL. Standard opening retains the private form for up to 30 seconds to let the browser read it, then deletes it. Reopening obtains a fresh ticket after session expiry. Cookies and task restoration belong to the server. The browser owns microphone permissions.
+The canonical Mac address is **http://127.0.0.1:18490/lab**. Port 8090 belongs to Homebrain's internal service and is not the Mac entry point. A busy local port or different service produces an error rather than opening that service.
 
-The applet checks the viewing connection every 20 seconds. This idle operation only restores its owned tunnel and checks service health. It does not issue authentication, bootstrap or control operations. Native arming remains an explicit server action. Quitting Homebrain leaves the owned tunnel for reuse and preserves host programs and recordings.
+Each explicit opening reads the current homebrain-lab.json through SSH, validates homebrain.lab.v1 and the pinned allowlisted operations, and compares the tunneled service revision. It then compares health.frontend, /lab-assets/build.json, the /lab document and every declared served asset by SHA256. The backend and frontend must identify the same revision. Missing, stale, dirty or mismatched application files fail visibly. The launcher saves the checked build in application-build.json, separately from connection status. The packaged build-info.json identifies the launcher source revision.
 
-The local address defaults to http://127.0.0.1:18490. A busy port fails explicitly. Use Homebrain Settings.command to change it. The main app requires no Mac Python, robotics packages or model files.
+Standard browser opening uses macOS Launch Services. Saved automation preferences migrate to this mode, avoiding the previously observed Chrome Apple-events timeout. The current Mac preference remains Safari. Explicit later opens may create another tab; rapid duplicate app events are coalesced. Browser capabilities are accepted separately from entry to the page.
 
-## Validation
+The one-use handoff ticket travels in a private temporary form POST, never in a URL. The form is removed after at most 30 seconds. Reopening issues a fresh ticket after cookie expiry. The server retains selected tasks and owns native disconnect behavior. The applet checks the current published descriptor and restores its viewing tunnel every 20 seconds without issuing authentication, bootstrap, robot or recording operations.
 
-Seventeen JavaScript checks and fifteen Python checks cover connection logic, pinned dispatch and isolated real OpenSSH transport. macOS 15.6.1 compilation, signature verification, existing LAN SSH credentials, the actual tunneled service identity and one persistent Dock item were checked on the Mac. A Linux Chromium check passed the real file-form POST and two authenticated workspace loads. Visual Safari page acceptance, viewer/gamepad/audio and sleep recovery remain separate pending checks.
+## Status and browser limits
 
-See browser-handoff-check.json and mac-install-check.json in this repository's docs directory for dated results. Native opening uses the system applet instead of the earlier custom Cocoa event loop. The earlier native source and the recovery menu are preserved.
+**Connected** means the tunnel reached the declared service. **Opened** means macOS accepted the browser-opening request. An **authenticated workspace** requires application acknowledgement; the current deployment declares no bounded per-open receipt operation. The launcher therefore does not claim authenticated readiness from an opening request. workspace-status.json and connection-status.json keep these facts separate.
+
+The integration currently declares Chrome, with viewer/gamepad/audio marked pending. The actual installed Safari path previously consumed its one-use ticket. This establishes Safari page entry only. Actual Mac camera display, websocket control transport, gamepad, microphone/audio and embedded viewer remain attended checks. Linux Chromium authentication/navigation evidence does not substitute for them. The integration owner has the capability reconciliation and per-open receipt requests in the existing shared handover.
+
+The intended current landing screen is **Choose your robot**, with **SO101**, **ROSMASTER** and **TANK** cards and **Control / Record / Sensors / Simulation**. Smart Swarm is under **Projects → Smart Swarm → Open task**. Navigation does not require Start control or Start recording. Availability and task blockers belong to the existing application.
+
+## Validation and scope
+
+The finishing pass checks 22 JavaScript cases, 15 Python cases, native style and shell syntax. Real macOS isolated installer profiles cover fresh installation, successful upgrade, fresh/upgrade copy/compile/signing failures, replacement rollback, duplicate installer exclusion and destination collision. No production application is opened by the installer checks.
+
+A real isolated Mac SSH tunnel verified refreshed deployment discovery, duplicate reuse, disconnect/reconnect and all served operator build hashes against integration revision a128ff77403c9ba695e1df1c8efa64b1d8b5990b, UI hash 00f7400ea43216c993004d73a9204179d3cec3d91797ae479842d54142095689. A native applet with an inert worker verified duplicate open events. These checks preserve the user's existing tunnel and host programs. They do not establish Wi-Fi interruption or sleep/wake behavior.
+
+Linux Chromium checks use the real deployed service, private file-form POST, reused/expired ticket rejection, and renewal after removing only the test context's cookie. Natural eight-hour cookie expiry is not waited out. Navigation checks permit only selection and nonactuating preparation; they never click enable, start control or start recording. Physical STOP and robot behavior require the attended native procedure.
+
+Evidence is in mac-install-check.json, mac-installer-check.json, mac-transport-check.json, mac-duplicate-check.json, browser-handoff-check.json and served-application-check.json in this docs directory. Literal Finder double-click, actual Mac visual acceptance and sleep/Wi-Fi remain separately labeled. No training or optimizer operation was launched.
 
 ## Build and checks
 
-Run npm ci, npm test, npm run check, python3 scripts/check_style.py, and PYTHONPATH=src python3 -m unittest discover -s tests -v. Build into a new directory with python3 scripts/build_mac.py --output /absolute/output/path. Pillow is needed only on the build host for the original Homebrain icon.
+Run npm ci, npm test, npm run check, python3 scripts/check_style.py, and PYTHONPATH=src python3 -m unittest discover -s tests -v. Build from a clean committed source into a new directory with python3 scripts/build_mac.py --output /absolute/output/path. --allow-dirty is reserved for isolated development checks. Pillow is needed only on the build host for the existing Homebrain icon.

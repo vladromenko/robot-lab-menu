@@ -6,7 +6,7 @@ Initial setup asks for your existing Homebrain SSH alias or destination, the rem
 
 See [Mac setup and recovery](docs/MAC_LAUNCHER.md) and the [short Russian installation guide](docs/INSTALL_RU.md).
 
-Mac update on 28 November 2026. The actual deployment descriptor is available and the real browser handoff passes in Linux Chromium. The app was compiled, signed, installed and pinned in the Mac Dock. Chrome Apple events timed out, so this Mac uses standard Safari opening. See the [Mac installation check](docs/mac-install-check.json) and [browser handoff check](docs/browser-handoff-check.json). Visual page acceptance and viewer/gamepad/audio/sleep tests remain pending.
+Finishing pass on 29 November 2026: the installer stages and signs the complete replacement before changing the existing installation, with rollback and retained backups. The launcher refreshes the deployment descriptor and verifies the served operator document and all build assets. It keeps Connected and Opened separate from authenticated application readiness. See [Mac evidence](docs/mac-install-check.json), [installer failure checks](docs/mac-installer-check.json), [actual Mac transport/build verification](docs/mac-transport-check.json), and [Linux Chromium entry/navigation checks](docs/browser-handoff-check.json). Actual Mac visual/media/gamepad acceptance, Wi-Fi and sleep/wake remain pending. The deployment does not yet declare a per-open application receipt.
 
 The Robot Lab terminal menu remains available as a recovery option.
 
@@ -14,7 +14,7 @@ The Robot Lab terminal menu remains available as a recovery option.
 
 Open five existing Homebrain programs from one Mac or terminal menu.
 
-1. [Download the Mac ZIP](https://github.com/vladromenko/robot-lab-menu/releases/latest/download/Robot_Lab_Menu_Mac.zip) and extract it. Keep the folder together.
+1. [Download the recovery menu ZIP](https://github.com/vladromenko/robot-lab-menu/releases/download/v0.1.0/Robot_Lab_Menu_Mac.zip) and extract it. Keep the folder together.
 2. Connect to the network where your existing programs run and open `Robot_Lab.command`. The launcher uses Python 3.9 or newer from your PATH.
 3. Pick one program. From Terminal, run `./Robot_Lab.command` in the same folder.
 

@@ -1,0 +1,34 @@
+{
+  "platform": "macOS",
+  "source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b",
+  "seeded_old_cache_refreshed": true,
+  "duplicate_master_reused": true,
+  "actual_owned_tunnel_disconnect_restore": true,
+  "remote_operations": [
+    "descriptor",
+    "descriptor",
+    "descriptor",
+    "descriptor"
+  ],
+  "authentication_or_actuation_operations": 0,
+  "actual_wifi_off": false,
+  "actual_sleep_wake": false,
+  "user_tunnel_touched": false,
+  "application_build": {
+    "verification": "passed",
+    "identity": {
+      "app_id": "homebrain-lab-operator",
+      "source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b",
+      "frontend_hash": "00f7400ea43216c993004d73a9204179d3cec3d91797ae479842d54142095689",
+      "assets": {
+        "assets/index-BnFnHZ5R.js": "42d595d47442fe0cbea78496aed182bfabf7e703447e7343a5cd25e454ca4d21",
+        "assets/index-SnFHMj6b.css": "3427fb949edab120234af037c2369b69263f419bd2027b5898500d4c3f8ad518",
+        "assets/re_viewer-yDxt8oaf.js": "98507c56e3453e5af6195edaf4e898be325427c82bb63ecbf3a49edc71922718",
+        "assets/re_viewer_bg-BQpuC0mq.wasm": "5f1f6f3fd49b638c2beb8ad27533c9208cf6babc497e5d7b85425ed9ca00a701",
+        "assets/web-viewer-react-CFwMjhY8.js": "ad1b0f2810155bcfe2149c739a4aa2f462fd823fcc2f5fc8e2047c81d483173b",
+        "index.html": "45aafe84548aa014506056794e6184a85979a45cc5e364c569660c4c09264604"
+      },
+      "verified_at": "2026-11-29T11:39:19.294Z"
+    }
+  }
+}

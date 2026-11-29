@@ -15,8 +15,10 @@ function hostKeyPolicy() {
 }
 
 function sshArgs() {
-    return ["-T", "-o", "StrictHostKeyChecking=" + hostKeyPolicy(), "-o", "ConnectTimeout=8",
+    var args = ["-T", "-o", "StrictHostKeyChecking=" + hostKeyPolicy(), "-o", "ConnectTimeout=8",
         "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3"];
+    if (HB.background || HB.monitor) args = args.concat(["-o", "BatchMode=yes"]);
+    return args;
 }
 
 function remoteArgs() {
@@ -35,7 +37,8 @@ function remote(operation) {
     var reader = readText(resources("remote.py"));
     var command = "python3 -c " + shellQuote(reader);
     var request = JSON.stringify({operation: operation, directory: HB.settings.handover_dir});
-    var output = checkedProcess("/usr/bin/ssh", remoteArgs().concat([HB.settings.ssh_destination, command]), request, 55);
+    var timeout = operation === "start" ? 55 : (operation === "handoff" ? 15 : 12);
+    var output = checkedProcess("/usr/bin/ssh", remoteArgs().concat([HB.settings.ssh_destination, command]), request, timeout);
     return JSON.parse(output);
 }
 
@@ -91,7 +94,7 @@ function disconnectTunnel() {
     }
 }
 
-function serviceHealth() {
+function serviceHealthResponse() {
     var url = HomebrainCore.localOrigin(HB.settings) + HB.deployment.service.health_path;
     var result = process("/usr/bin/curl",
         ["--noproxy", "*", "--silent", "--show-error", "--fail", "--max-time", "3", url], "", 5);
@@ -105,9 +108,16 @@ function serviceHealth() {
         throw new Error("The tunnel port answered with an unrelated or malformed service.");
     }
     if (!HomebrainCore.health(response, HB.deployment.service.health_expected)) {
+        if (response.service_id === HB.deployment.service.id) {
+            throw new Error("The Homebrain deployment changed. Open Homebrain to refresh the published application revision.");
+        }
         throw new Error("The local port answered with a different service. Homebrain did not open that page.");
     }
-    return true;
+    return response;
+}
+
+function serviceHealth() {
+    return !!serviceHealthResponse();
 }
 
 function waitForService() {

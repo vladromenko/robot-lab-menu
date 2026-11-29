@@ -97,6 +97,8 @@ test("network restoration reconnects transport without issuing browser auth or a
     context.HB.nextCheck = 0;
     context.HB.connected = false;
     context.serviceHealth = () => true;
+    context.serviceHealthResponse = () => ({frontend: {}});
+    context.verifyOperatorBuild = () => ({frontend_hash: "checked"});
     context.checkConnection();
     assert.equal(context.HB.connected, true);
     assert.equal(calls.length, 1);
@@ -187,11 +189,14 @@ test("the simple launcher confirms the browser without starting a healthy servic
     context.browserSupport = () => {};
     context.tunnel = () => { calls.push("tunnel"); };
     context.serviceHealth = () => true;
+    context.serviceHealthResponse = () => ({frontend: {}});
+    context.verifyOperatorBuild = () => { calls.push("build"); return {frontend_hash: "checked"}; };
     context.openAuthenticatedBrowser = () => { calls.push("handoff"); };
     context.workspaceConfirmation = () => { calls.push("confirmed_browser"); };
     context.launchWorkspace();
-    assert.deepEqual(calls, ["descriptor", "tunnel", "handoff", "confirmed_browser"]);
-    assert.equal(JSON.parse(files[context.HB.state + "/connection-status.json"]).state, "Ready");
+    assert.deepEqual(calls, ["descriptor", "tunnel", "build", "handoff", "confirmed_browser"]);
+    assert.equal(JSON.parse(files[context.HB.state + "/connection-status.json"]).state, "Connected");
+    assert.equal(JSON.parse(files[context.HB.state + "/workspace-status.json"]).state, "Opened");
 });
 
 test("the applet idle check restores transport without authentication, bootstrap or browser actions", () => {
@@ -201,10 +206,17 @@ test("the applet idle check restores transport without authentication, bootstrap
     context.loadSettings = () => { calls.push("settings"); };
     context.tunnel = () => { calls.push("tunnel"); };
     context.serviceHealth = () => { calls.push("health"); return true; };
-    context.remote = () => { throw new Error("Idle must not issue a remote operation"); };
+    context.remote = (operation) => {
+        assert.equal(operation, "descriptor");
+        calls.push("descriptor");
+        return {...clone(example), source_commit: "1".repeat(40)};
+    };
     context.openAuthenticatedBrowser = () => { throw new Error("Idle must not authenticate a browser"); };
     context.run(["resources", "--reconnect"]);
-    assert.deepEqual(calls, ["settings", "tunnel", "health"]);
+    assert.deepEqual(calls, ["settings", "descriptor", "tunnel", "health"]);
+    assert.equal(context.HB.deployment.source_commit, "1".repeat(40));
+    assert.equal(context.HB.background, true);
+    assert.equal(JSON.parse(files[context.HB.state + "/connection-status.json"]).state, "Connected");
 });
 
 test("standard opening invokes macOS without browser Apple events", () => {
@@ -227,4 +239,60 @@ test("standard viewing fallback still requires the selected browser to be instal
     context.browserSupport();
     context.installedBrowsers = () => [];
     assert.throws(() => context.browserSupport(), /not installed/);
+});
+
+function buildContext() {
+    const hash = (value) => require("crypto").createHash("sha256").update(value).digest("hex");
+    const assets = {"assets/app.js": hash("script"), "index.html": hash("page")};
+    const manifest = {app_id: "homebrain-lab-operator", source_commit: "2".repeat(40),
+        assets, frontend_hash: hash(JSON.stringify(assets))};
+    const health = {source_dirty: false, frontend: {...manifest, state: "ready", matches_backend: true, assets_verified: true}};
+    const saved = {};
+    const context = {HB: {state: "/private/state", deployment: {source_commit: manifest.source_commit,
+        service: {workspace_path: "/lab"}}}, Date, JSON, sha256Text: hash,
+        writeText: (path, value) => { saved[path] = JSON.parse(value); }};
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync("native/build-check.js", "utf8"), context);
+    context.sha256Text = hash;
+    context.frontendManifest = () => manifest;
+    context.servedFileHash = (path) => path === "/lab" ? assets["index.html"] : assets[path.slice("/lab-assets/".length)];
+    return {context, manifest, health, saved};
+}
+
+test("backend health alone cannot qualify the current operator interface", () => {
+    const {context} = buildContext();
+    assert.throws(() => context.verifyOperatorBuild({}), /operator interface is missing/);
+});
+
+test("served interface files and build metadata must match the deployed revision", () => {
+    const {context, manifest, health, saved} = buildContext();
+    assert.equal(context.verifyOperatorBuild(health).frontend_hash, manifest.frontend_hash);
+    assert.equal(saved[context.HB.state + "/application-build.json"].source_commit, context.HB.deployment.source_commit);
+    manifest.source_commit = "3".repeat(40);
+    assert.throws(() => context.verifyOperatorBuild(health), /operator interface/);
+});
+
+test("a stale served landing page is rejected even when the manifest is correct", () => {
+    const {context, health} = buildContext();
+    context.servedFileHash = () => "0".repeat(64);
+    assert.throws(() => context.verifyOperatorBuild(health), /operator interface/);
+});
+
+test("frontend manifests cannot fetch paths outside the declared static build", () => {
+    const {context, health, manifest} = buildContext();
+    manifest.assets["../private"] = "0".repeat(64);
+    assert.throws(() => context.verifyOperatorBuild(health), /operator interface/);
+});
+
+test("legacy automation preferences migrate to bounded standard opening", () => {
+    const settings = {version: 1, ssh_destination: "homebrain", local_port: 18490,
+        handover_dir: "~/.local/share/homebrain-lab/handover", browser_bundle_id: "com.apple.Safari", browser_open_mode: "automation"};
+    var saved;
+    const context = {HB: {state: "/private/state"}, HomebrainCore: core, JSON,
+        exists: () => true, jsonFile: () => settings, writeText: (path, value) => { saved = JSON.parse(value); },
+        ObjC: {deepUnwrap: (value) => value}, $: {NSProcessInfo: {processInfo: {environment: {}}}}};
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync("native/macos-settings.js", "utf8"), context);
+    context.loadSettings();
+    assert.equal(saved.browser_open_mode, "standard");
 });

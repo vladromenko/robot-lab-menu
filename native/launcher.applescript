@@ -1,7 +1,12 @@
 property openingWorkspace : false
+property lastOpeningCompletedAt : missing value
 
 on launchWorkspace()
     if openingWorkspace then return
+    if lastOpeningCompletedAt is not missing value then
+        set elapsed to (current date) - lastOpeningCompletedAt
+        if elapsed ≥ 0 and elapsed < 3 then return
+    end if
     set openingWorkspace to true
     try
         set resourcesPath to POSIX path of (path to resource "headless.js")
@@ -9,6 +14,7 @@ on launchWorkspace()
         with timeout of 180 seconds
             do shell script "/usr/bin/osascript -l JavaScript " & quoted form of resourcesPath & " " & quoted form of resourceFolder
         end timeout
+        set lastOpeningCompletedAt to current date
     on error errorMessage
         display alert "Homebrain could not open" message errorMessage as warning
     end try
@@ -17,6 +23,7 @@ end launchWorkspace
 
 on run
     set openingWorkspace to false
+    set lastOpeningCompletedAt to missing value
     launchWorkspace()
 end run
 

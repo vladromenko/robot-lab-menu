@@ -84,7 +84,10 @@ function loadSettings() {
     if (!HB.settings) {
         settingsDialog();
     }
-    HB.settings.browser_open_mode = HB.settings.browser_open_mode || "standard";
+    if (HB.settings.browser_open_mode !== "standard") {
+        HB.settings.browser_open_mode = "standard";
+        writeText(path, JSON.stringify(HB.settings, null, 2));
+    }
     var environment = ObjC.deepUnwrap($.NSProcessInfo.processInfo.environment);
     if (environment.HOMEBRAIN_LAB_HANDOVER_DIR) {
         HB.settings.handover_dir = environment.HOMEBRAIN_LAB_HANDOVER_DIR;

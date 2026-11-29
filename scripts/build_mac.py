@@ -1,17 +1,20 @@
 """Build the portable Homebrain app bundle and its recovery menu."""
 
 import argparse
+import hashlib
 import io
+import json
 import plistlib
 import shutil
 import struct
+import subprocess
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.2.0"
 SOURCES = [
-    "core.js", "macos-system.js", "macos-settings.js", "macos-connection.js",
+    "core.js", "macos-system.js", "macos-settings.js", "macos-connection.js", "build-check.js",
     "macos-browser.js", "macos-ui.js", "main.js",
 ]
 
@@ -75,6 +78,7 @@ def build_app(destination: Path) -> None:
     configure = (ROOT / "native/main.js").read_text().split("function eventLoop")[0]
     (resources / "headless.js").write_text(headless + configure + (ROOT / "native/headless.js").read_text())
     shutil.copy2(ROOT / "native/launcher.applescript", resources)
+    shutil.copy2(ROOT / "native/install-move.js", resources)
     for name in ("remote.py", "ssh-askpass"):
         shutil.copy2(ROOT / "native" / name, resources / name)
     (resources / "Homebrain.icns").write_bytes(make_icon())
@@ -109,9 +113,28 @@ def archive(directory: Path, target: Path) -> None:
                 output.writestr(entry, path.read_bytes())
 
 
+def build_identity(directory: Path, allow_dirty: bool) -> None:
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
+    if dirty and not allow_dirty:
+        raise ValueError("Commit the checked source before building a release, or use --allow-dirty for isolated tests.")
+    value = {"launcher_version": VERSION, "build_label": "mac.2", "source_commit": commit, "source_dirty": dirty}
+    path = directory / "Homebrain.app/Contents/Resources/build-info.json"
+    path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def payload_checksums(directory: Path) -> None:
+    mutable = {"Homebrain.app/Contents/Info.plist", "Homebrain.app/Contents/PkgInfo", "Homebrain.app/Contents/MacOS/Homebrain"}
+    files = sorted(path for path in directory.rglob("*") if path.is_file())
+    lines = [hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.relative_to(directory).as_posix()
+             for path in files if path.relative_to(directory).as_posix() not in mutable]
+    (directory / "SHA256SUMS").write_text("\n".join(lines) + "\n")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
     directory = args.output / "Homebrain"
     if directory.exists():
@@ -122,6 +145,8 @@ def main() -> None:
     copy_recovery(directory)
     for name in ("INSTALL_RU.md", "MAC_LAUNCHER.md"):
         shutil.copy2(ROOT / "docs" / name, directory)
+    build_identity(directory, args.allow_dirty)
+    payload_checksums(directory)
     archive(directory, args.output / ("Homebrain_Mac_" + VERSION + ".zip"))
 
 
