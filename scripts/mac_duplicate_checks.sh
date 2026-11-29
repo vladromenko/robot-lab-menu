@@ -7,7 +7,6 @@ bundle="$root/Homebrain Launch Check.app"
 /usr/bin/osacompile -s -l AppleScript -o "$bundle" "$root/launcher.applescript"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier com.vladromenko.homebrain.launch-check' "$bundle/Contents/Info.plist" 2>/dev/null ||
     /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.vladromenko.homebrain.launch-check' "$bundle/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Add :LSUIElement bool true' "$bundle/Contents/Info.plist"
 /usr/bin/ditto "$root/headless.js" "$bundle/Contents/Resources/headless.js"
 /usr/bin/codesign --force --sign - "$bundle" >/dev/null 2>&1
 

@@ -13,6 +13,6 @@
   "duplicate_installer_rejected": true,
   "destination_collision_preserved": true,
   "replacement_fault": "injected into isolated move-helper copy",
-  "installer_sha256": "e72cc1ad131b2965e126ded344a8121a34dfddbe93ca63da8ff86e1730b6dd48",
-  "package_sha256": "9e509a13eabc4f12e3be3d69f474aba59d5722667addbf137fd230c3cc4af91d"
+  "installer_sha256": "d02f91fee26939c9c233c8dc4dad6e790d1e70781d7866ea57204d1ed0ca650f",
+  "package_sha256": "68f891b0f07072e75a4fc1c005096e29ec292a77094892690745ce782a4a46f9"
 }
