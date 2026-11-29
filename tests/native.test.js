@@ -250,7 +250,8 @@ function buildContext() {
     const saved = {};
     const context = {HB: {state: "/private/state", deployment: {source_commit: manifest.source_commit,
         service: {workspace_path: "/lab"}}}, Date, JSON, sha256Text: hash,
-        writeText: (path, value) => { saved[path] = JSON.parse(value); }};
+        writeText: (path, value) => { saved[path] = JSON.parse(value); },
+        exists: (path) => saved[path] !== undefined, jsonFile: (path) => saved[path]};
     vm.createContext(context);
     vm.runInContext(fs.readFileSync("native/build-check.js", "utf8"), context);
     context.sha256Text = hash;
@@ -282,6 +283,25 @@ test("frontend manifests cannot fetch paths outside the declared static build", 
     const {context, health, manifest} = buildContext();
     manifest.assets["../private"] = "0".repeat(64);
     assert.throws(() => context.verifyOperatorBuild(health), /operator interface/);
+});
+
+test("reopening reuses only a fully checked same-build WASM asset while checking the landing page again", () => {
+    const {context, manifest, health} = buildContext();
+    manifest.assets["assets/viewer.wasm"] = "4".repeat(64);
+    const hash = (value) => require("crypto").createHash("sha256").update(value).digest("hex");
+    manifest.frontend_hash = health.frontend.frontend_hash = hash(JSON.stringify(manifest.assets));
+    const actual = context.servedFileHash;
+    context.servedFileHash = (path) => path.endsWith(".wasm") ? manifest.assets["assets/viewer.wasm"] : actual(path);
+    context.verifyOperatorBuild(health);
+    context.servedFileHash = (path) => {
+        assert.equal(path.endsWith(".wasm"), false);
+        return actual(path);
+    };
+    assert.equal(context.verifyOperatorBuild(health).cached_assets.length, 1);
+    context.servedFileHash = () => "0".repeat(64);
+    assert.throws(() => context.verifyOperatorBuild(health), /operator interface/);
+    manifest.source_commit = "9".repeat(40);
+    assert.equal(context.verifiedBuildCache(manifest), null);
 });
 
 test("legacy automation preferences migrate to bounded standard opening", () => {

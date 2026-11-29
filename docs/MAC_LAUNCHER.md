@@ -12,7 +12,7 @@ The saved locator is ~/Library/Application Support/Homebrain/locator.json. It us
 
 The canonical Mac address is **http://127.0.0.1:18490/lab**. Port 8090 belongs to Homebrain's internal service and is not the Mac entry point. A busy local port or different service produces an error rather than opening that service.
 
-Each explicit opening reads the current homebrain-lab.json through SSH, validates homebrain.lab.v1 and the pinned allowlisted operations, and compares the tunneled service revision. It then compares health.frontend, /lab-assets/build.json, the /lab document and every declared served asset by SHA256. The backend and frontend must identify the same revision. Missing, stale, dirty or mismatched application files fail visibly. The launcher saves the checked build in application-build.json, separately from connection status. The packaged build-info.json identifies the launcher source revision.
+Each explicit opening reads the current homebrain-lab.json through SSH, validates homebrain.lab.v1 and the pinned allowlisted operations, and compares the tunneled service revision. It then compares health.frontend, /lab-assets/build.json, the /lab document and every declared served asset by SHA256. After a full successful check of the same revision/manifest, subsequent opens reuse its large WASM checksum proof while rechecking /lab and the JavaScript/CSS files. Health still verifies all server assets; a changed revision or manifest requires a full new check. The backend and frontend must identify the same revision. Missing, stale, dirty or mismatched application files fail visibly. The launcher saves the checked build in application-build.json, separately from connection status. The packaged build-info.json identifies the launcher source revision.
 
 Standard browser opening uses macOS Launch Services. Saved automation preferences migrate to this mode, avoiding the previously observed Chrome Apple-events timeout. The current Mac preference remains Safari. Explicit later opens may create another tab; rapid duplicate app events are coalesced. Browser capabilities are accepted separately from entry to the page.
 
@@ -28,7 +28,7 @@ The intended current landing screen is **Choose your robot**, with **SO101**, **
 
 ## Validation and scope
 
-The finishing pass checks 22 JavaScript cases, 15 Python cases, native style and shell syntax. Real macOS isolated installer profiles cover fresh installation, successful upgrade, fresh/upgrade copy/compile/signing failures, replacement rollback, duplicate installer exclusion and destination collision. No production application is opened by the installer checks.
+The finishing pass checks 23 JavaScript cases, 15 Python cases, native style and shell syntax. Real macOS isolated installer profiles cover fresh installation, successful upgrade, fresh/upgrade copy/compile/signing failures, replacement rollback, duplicate installer exclusion and destination collision. No production application is opened by the installer checks.
 
 A real isolated Mac SSH tunnel verified refreshed deployment discovery, duplicate reuse, disconnect/reconnect and all served operator build hashes against integration revision a128ff77403c9ba695e1df1c8efa64b1d8b5990b, UI hash 00f7400ea43216c993004d73a9204179d3cec3d91797ae479842d54142095689. A native applet with an inert worker verified duplicate open events. These checks preserve the user's existing tunnel and host programs. They do not establish Wi-Fi interruption or sleep/wake behavior.
 

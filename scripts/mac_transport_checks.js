@@ -31,7 +31,20 @@ function transportSetup(argv) {
 
 function checkCurrentBuild() {
     var health = serviceHealthResponse();
-    if (health.frontend) return {verification: "passed", identity: verifyOperatorBuild(health)};
+    if (health.frontend) {
+        var first = verifyOperatorBuild(health);
+        var originalHash = servedFileHash;
+        var fetched = [];
+        try {
+            servedFileHash = function (path) { fetched.push(path); return originalHash(path); };
+            var reopened = verifyOperatorBuild(health);
+            if (fetched.some(function (path) { return /\.wasm$/.test(path); })) throw new Error("Reopening downloaded an already verified WASM asset.");
+            if (fetched.indexOf("/lab") === -1) throw new Error("Reopening did not check the actual landing page.");
+            return {verification: "passed", identity: first, repeated_check: reopened, repeated_fetched_paths: fetched};
+        } finally {
+            servedFileHash = originalHash;
+        }
+    }
     var rejection = "";
     try {
         verifyOperatorBuild(health);

@@ -97,5 +97,84 @@
     "browser_final_url_observation": "not available through an enabled Mac browser surface; browser_launch is a request, not visual confirmation",
     "gui_tool_limitation": "CUA inventory has no browsers/apps; createBrowserTab(iab) returned Browser is not available: iab",
     "candidate_installed": false
+  },
+  "finishing_update_2026_11_29": {
+    "checked_at": "2026-11-29T14:50:15.488150+03:00",
+    "installed_release": "v0.2.0-mac.2",
+    "connection-status.json": {
+      "state": "Connected",
+      "detail": "The tunnel reached the published Homebrain service.",
+      "updated_at": "2026-11-29T11:49:34.332Z",
+      "published_source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b"
+    },
+    "workspace-status.json": {
+      "state": "Needs attention",
+      "detail": "curl: (28) Operation timed out after 8005 milliseconds with 67534848 out of 73813539 bytes received",
+      "updated_at": "2026-11-29T11:49:43.147Z",
+      "requested_source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b"
+    },
+    "application-build.json": {
+      "app_id": "homebrain-lab-operator",
+      "source_commit": "a128ff77403c9ba695e1df1c8efa64b1d8b5990b",
+      "frontend_hash": "00f7400ea43216c993004d73a9204179d3cec3d91797ae479842d54142095689",
+      "assets": {
+        "assets/index-BnFnHZ5R.js": "42d595d47442fe0cbea78496aed182bfabf7e703447e7343a5cd25e454ca4d21",
+        "assets/index-SnFHMj6b.css": "3427fb949edab120234af037c2369b69263f419bd2027b5898500d4c3f8ad518",
+        "assets/re_viewer-yDxt8oaf.js": "98507c56e3453e5af6195edaf4e898be325427c82bb63ecbf3a49edc71922718",
+        "assets/re_viewer_bg-BQpuC0mq.wasm": "5f1f6f3fd49b638c2beb8ad27533c9208cf6babc497e5d7b85425ed9ca00a701",
+        "assets/web-viewer-react-CFwMjhY8.js": "ad1b0f2810155bcfe2149c739a4aa2f462fd823fcc2f5fc8e2047c81d483173b",
+        "index.html": "45aafe84548aa014506056794e6184a85979a45cc5e364c569660c4c09264604"
+      },
+      "verified_at": "2026-11-29T11:48:14.514Z"
+    },
+    "browser-launch.json": {
+      "workspace_url": "http://127.0.0.1:18490/lab",
+      "browser_bundle_id": "com.apple.Safari",
+      "method": "macOS Launch Services",
+      "requested_at": "2026-11-29T11:48:15.002Z",
+      "capability_validation": "Viewer, gamepad and audio require separate browser acceptance."
+    },
+    "build-info": {
+      "launcher_version": "0.2.0",
+      "build_label": "mac.2",
+      "source_commit": "0e66a8f26ece3f1b69dca2a53e3e9e81b543fb16",
+      "source_dirty": false
+    },
+    "installed_worker_matches_exact_package": true,
+    "package": {
+      "source_commit": "0e66a8f26ece3f1b69dca2a53e3e9e81b543fb16",
+      "source_dirty": false,
+      "build_label": "mac.2",
+      "bytes": 91547,
+      "sha256": "731ef5b6af0b2c949faa6c77216dd17ca551a2c65ae598138a681dca26ed1e0e",
+      "immutable_files_checked": 21,
+      "worker_sha256": "b7f77a48a56197d0585af3c763bb37198d5acb7767861e4e3815e21ec5cc946e"
+    },
+    "signature_verification": "passed",
+    "dock_items": [
+      {
+        "label": "Homebrain",
+        "bundle_id": "com.vladromenko.homebrain.launcher",
+        "url": "file:///Users/vladromenko/Applications/Homebrain%20Launcher/Homebrain.app/"
+      }
+    ],
+    "original_persistent_dock_apps_preserved": true,
+    "tunnel_listener": [
+      "COMMAND   PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+      "ssh     66093 vladromenko    6u  IPv4 0x36969ad8309bda4c      0t0  TCP 127.0.0.1:18490 (LISTEN)"
+    ],
+    "temporary_form_removed": true,
+    "terminal_fallback": "installed Homebrain.command invoked via SSH; reopen request sent through Launch Services",
+    "literal_finder_double_click": "pending",
+    "actual_mac_visual_media_gamepad_audio_wifi_sleep": "pending",
+    "per_open_server_receipt": "not declared by deployed start/status/handoff contract; Opened is not authenticated workspace proof",
+    "previous_installation_retained": "/Users/vladromenko/Applications/Homebrain Launcher.previous-kQGCdA",
+    "operator_visual_confirmation": {
+      "result": "passed",
+      "answer": "Choose your robot with the three robots",
+      "source": "operator reply in this chat on 29 November 2026",
+      "scope": "actual Mac expected landing screen; media/control capabilities not implied"
+    },
+    "reopening_first_attempt": "Blocked before a new handoff by 74 MB WASM checksum download exceeding the eight-second limit; corrected with same-build cache and bounded 20-second cold transfer. Earlier browser screen remained available."
   }
 }
