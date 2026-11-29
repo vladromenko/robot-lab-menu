@@ -291,5 +291,15 @@
     "actual Wi-Fi interruption",
     "actual sleep/wake",
     "physical native STOP/control/recording owned by integration"
-  ]
+  ],
+  "public_release": {
+    "url": "https://github.com/vladromenko/robot-lab-menu/releases/tag/v0.2.0-mac.2",
+    "asset_url": "https://github.com/vladromenko/robot-lab-menu/releases/download/v0.2.0-mac.2/Homebrain_Mac_0.2.0_mac2.zip",
+    "source_commit": "9c2fc554494cf698668c9d835b2beda165dd67b9",
+    "sha256": "099fd9ebe0cb85b06ff8c334708cce275d38947f5dc8795cb23cfe3e2764e0c1",
+    "bytes": 92051,
+    "download_without_credentials": "passed; CRC, source identity and executable bits checked",
+    "prerelease": true,
+    "checked_at": "2026-11-29T15:01:32.295215+03:00"
+  }
 }
